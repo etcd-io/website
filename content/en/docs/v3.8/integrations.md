@@ -10,8 +10,6 @@ Note that third-party libraries and tools (not hosted on <https://github.com/etc
 
 The following tools are maintained by the etcd and Kubernetes projects.
 
-### Maintained by etcd
-
 - [etcdctl](https://github.com/etcd-io/etcd/tree/main/etcdctl) - A command line client for etcd
 - [etcdutl](https://github.com/etcd-io/etcd/tree/main/etcdutl) - A command line administration utility for operating directly on etcd data files, such as restoring snapshots and defragmenting offline members
 - [benchmark](https://github.com/etcd-io/etcd/tree/main/tools/benchmark) - A low-level benchmark tool for measuring etcd performance
@@ -21,10 +19,7 @@ The following tools are maintained by the etcd and Kubernetes projects.
 - [etcd-dump-metrics](https://github.com/etcd-io/etcd/tree/main/tools/etcd-dump-metrics) - A command line utility for listing the metrics exposed by an etcd server, for the main branch, a given endpoint, or a given version
 - [etcd-operator](https://github.com/etcd-io/etcd-operator) - The official Kubernetes operator for etcd
 - [auger](https://github.com/etcd-io/auger) - Directly access data objects stored in etcd by Kubernetes
-
-### Maintained by Kubernetes
-
-- [etcd-manager](https://github.com/kubernetes-sigs/etcd-manager) - Manages etcd clusters on cloud or bare-metal hosts, including peer discovery, membership changes, and periodic backups. Used by kOps.
+- [etcd-manager](https://github.com/kubernetes-sigs/etcd-manager) - Manages etcd clusters on cloud or bare-metal hosts, including peer discovery, membership changes, and periodic backups.
 
 ## Third-party tools
 
@@ -43,15 +38,26 @@ The following tools are maintained by the etcd and Kubernetes projects.
 
 ## Libraries
 
-The sections below list etcd client libraries by language.
+The sections below list etcd client libraries by language. All of them support the etcd v3 API; libraries that only support the v2 API, which was removed in etcd v3.6, are not listed. Libraries are listed regardless of recent activity, so check a library's status before you depend on it.
 
 ### Go
 
 - [etcd/client/v3](https://github.com/etcd-io/etcd/tree/main/client/v3) - The officially maintained Go client for v3
+- [encWrapper](https://github.com/lumjjb/etcd/tree/enc_wrapper/clientwrap/encwrapper) - encWrapper is an encryption wrapper for the etcd client Keys API/KV.
 
 ### Java
 
 - [etcd-io/jetcd](https://github.com/etcd-io/jetcd) - The officially maintained Java client for v3
+- [IBM etcd-java](https://central.sonatype.com/artifact/com.ibm.etcd/etcd-java) - Client for v3, published on Maven Central as `com.ibm.etcd:etcd-java`
+
+### Kotlin
+
+- [pambrose/etcd-recipes](https://github.com/pambrose/etcd-recipes) - A Kotlin/JVM client library for v3 with higher-level recipes
+- [davils-com/kvant](https://github.com/davils-com/kvant) - A Kotlin coroutine-based client for v3
+
+### Scala
+
+- [mingchuno/etcd4s](https://github.com/mingchuno/etcd4s) - Supports v3 using gRPC with optional Akka Stream support.
 
 ### Perl
 
@@ -63,10 +69,18 @@ The sections below list etcd client libraries by language.
 - [martyanov/aetcd](https://github.com/martyanov/aetcd) - asyncio client for v3
 - [lablup/etcd-client-py](https://github.com/lablup/etcd-client-py) - Client for v3, a Python binding to the Rust [etcd-client](https://github.com/etcdv3/etcd-client) crate
 - [XuanYang-cn/pyetcd](https://github.com/XuanYang-cn/pyetcd) - Client for v3, published on PyPI as `etcd-sdk-python`
+- [kragniz/python-etcd3](https://github.com/kragniz/python-etcd3) - Client for v3
+- [txaio-etcd](https://github.com/crossbario/txaio-etcd) - Asynchronous etcd v3-only client library for Twisted (today) and asyncio (future)
+- [aioetcd3](https://github.com/gaopeiliang/aioetcd3) - (Python 3.6+) etcd v3 API for asyncio
+- [Revolution1/etcd3-py](https://github.com/Revolution1/etcd3-py) - (python2.7 and python3.5+) Python client for etcd v3, using gRPC-JSON-Gateway
 
 ### Node
 
 - [microsoft/etcd3](https://github.com/microsoft/etcd3) - Supports v3
+
+### Ruby
+
+- [davissp14/etcdv3-ruby](https://github.com/davissp14/etcdv3-ruby) - Supports v3
 
 ### C++
 
@@ -84,10 +98,18 @@ The sections below list etcd client libraries by language.
 
 - [shubhamranjan/dotnet-etcd](https://github.com/shubhamranjan/dotnet-etcd) - Supports v3+ (GRPC only)
 - [SimplifyNet/Etcd.Microsoft.Extensions.Configuration](https://github.com/SimplifyNet/Etcd.Microsoft.Extensions.Configuration) - An etcd-backed configuration provider for `Microsoft.Extensions.Configuration`
+- [fs7744/etcdcsharp](https://github.com/fs7744/etcdcsharp) - Client for v3 generated from the etcd gRPC definitions
 
 ### PHP
 
 - [aternosorg/php-etcd](https://github.com/aternosorg/php-etcd) - Supports v3 (GRPC)
+- [hyperf/etcd](https://github.com/hyperf/etcd) - The etcd client component of the Hyperf framework, with v3 support
+- [ouqiang/etcd-php](https://github.com/ouqiang/etcd-php) - Client for v3 gRPC gateway
+
+### Haskell
+
+- [grpc-etcd-client](https://github.com/lucasdicioccio/etcd-grpc) - gRPC client for v3
+- [grapesy-etcd](https://hackage.haskell.org/package/grapesy-etcd) - gRPC client for v3 built on grapesy
 
 ### Rust
 
