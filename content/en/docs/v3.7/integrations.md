@@ -28,6 +28,7 @@ Note that third-party libraries and tools (not hosted on https://github.com/etcd
 - [etcdadm](https://github.com/kubernetes-sigs/etcdadm) - A command-line tool for operating an etcd cluster.
 - [etcd-defrag](https://github.com/ahrtr/etcd-defrag) - An easier to use and smarter etcd defragmentation tool.
 - [etcdhelper](https://github.com/tsonglew/intellij-etcdhelper) - An intellij platform plugin for etcd.
+- [DBine](https://dbine.com/en/engines/etcd) - A free, open source desktop database manager with etcd v3 support: browse and edit keys, and see the cluster's members and status.
 
 ## Libraries
 
