@@ -4,107 +4,90 @@ weight: 1300
 description: A listing of etcd tools and client libraries
 ---
 
-Note that third-party libraries and tools (not hosted on https://github.com/etcd-io) mentioned below are not tested or maintained by the etcd team. Before using them, users are recommended to read and investigate them.
+Note that third-party libraries and tools (not hosted on <https://github.com/etcd-io>) mentioned below are not tested or maintained by the etcd team. Before using them, users are recommended to read and investigate them.
 
-## Tools
+## Official tools
+
+The following tools are maintained by the etcd and Kubernetes projects.
 
 - [etcdctl](https://github.com/etcd-io/etcd/tree/main/etcdctl) - A command line client for etcd
-- [etcd-dump](https://npmjs.org/package/etcd-dump) - Command line utility for dumping/restoring etcd.
-- [etcd-fs](https://github.com/xetorthio/etcd-fs) - FUSE filesystem for etcd
-- [etcddir](https://github.com/rekby/etcddir) - Realtime sync etcd and local directory. Work with windows and linux.
-- [etcd-browser](https://github.com/henszey/etcd-browser) - A web-based key/value editor for etcd using AngularJS
-- [etcd-lock](https://github.com/datawisesystems/etcd-lock) - Master election & distributed r/w lock implementation using etcd - Supports v2
-- [etcd-console](https://github.com/matishsiao/etcd-console) - A web-base key/value editor for etcd using PHP
-- [etcd-viewer](https://github.com/nikfoundas/etcd-viewer) - An etcd key-value store editor/viewer written in Java
-- [etcdtool](https://github.com/mickep76/etcdtool) - Export/Import/Edit etcd directory as JSON/YAML/TOML and Validate directory using JSON schema
-- [etcdloadtest](https://github.com/sinsharat/etcdloadtest) - A command line load test client for etcd version 3.0 and above.
+- [etcdutl](https://github.com/etcd-io/etcd/tree/main/etcdutl) - A command line administration utility for operating directly on etcd data files, such as restoring snapshots and defragmenting offline members
+- [benchmark](https://github.com/etcd-io/etcd/tree/main/tools/benchmark) - A low-level benchmark tool for measuring etcd performance
+- [rw-heatmaps](https://github.com/etcd-io/etcd/tree/main/tools/rw-heatmaps) - A mixed read/write performance evaluation tool for etcd clusters
+- [etcd-dump-db](https://github.com/etcd-io/etcd/tree/main/tools/etcd-dump-db) - A command line utility for inspecting the contents of an etcd backend database file
+- [etcd-dump-logs](https://github.com/etcd-io/etcd/tree/main/tools/etcd-dump-logs) - A command line utility for inspecting etcd write-ahead log (WAL) files
+- [etcd-dump-metrics](https://github.com/etcd-io/etcd/tree/main/tools/etcd-dump-metrics) - A command line utility for listing the metrics exposed by an etcd server, for the main branch, a given endpoint, or a given version
+- [etcd-operator](https://github.com/etcd-io/etcd-operator) - The official Kubernetes operator for etcd
+- [auger](https://github.com/etcd-io/auger) - Directly access data objects stored in etcd by Kubernetes
+- [etcd-manager](https://github.com/kubernetes-sigs/etcd-manager) - Manages etcd clusters on cloud or bare-metal hosts, including peer discovery, membership changes, and periodic backups.
+
+## Third-party tools
+
 - [etcd-tui](https://github.com/olamilekan000/etcd-tui) - A modern terminal user interface (TUI) for interacting with your etcd database. Navigate keys, view values, filter data, and manage your etcd cluster directly from your terminal.
 - [etcdfinder](https://etcdfinder.github.io) - A lightning-fast, modern web UI for etcd with instant search. Supports both etcd v2 and v3.
 - [LibreDB Studio](https://github.com/libredb/libredb-studio) - A self-hosted, web-based database IDE with etcd v3 support. Browse keys by prefix, run a subset of etcdctl commands, and edit values. Kubernetes-aware: writes under Kubernetes key prefixes are refused.
-- [lucas](https://github.com/ringtail/lucas) - A web-based key-value viewer for kubernetes etcd3.0+ cluster.
-- [etcd-manager](https://etcdmanager.io) - A modern, efficient, multi-platform and free etcd 3.x GUI & client tool. Available for Windows, Linux and Mac.
 - [etcd-backup-restore](https://github.com/gardener/etcd-backup-restore) - Utility to periodically and incrementally backup and restore the etcd.
 - [etcd-druid](https://github.com/gardener/etcd-druid) - A Kubernetes operator to deploy etcd clusters and manage day-2 operations.
-- [etcdadm](https://github.com/kubernetes-sigs/etcdadm) - A command-line tool for operating an etcd cluster.
 - [etcd-defrag](https://github.com/ahrtr/etcd-defrag) - An easier to use and smarter etcd defragmentation tool.
 - [etcdhelper](https://github.com/tsonglew/intellij-etcdhelper) - An intellij platform plugin for etcd.
+- [etcd-workbench](https://github.com/tzfun/etcd-workbench) - A UI client for etcd v3, available as a desktop application and a web package.
+- [etcdv3-browser](https://github.com/rustyx/etcdv3-browser) - A web UI for browsing, and optionally editing, etcd v3 keys.
+- [etcdedit](https://github.com/ahmetb/etcdedit) - Directly edit Kubernetes resources stored in etcd.
+- [koff](https://github.com/gmeghnag/koff) - Inspect Kubernetes manifests and etcd snapshots offline.
+- [talos-backup](https://github.com/siderolabs/talos-backup) - An etcd snapshotter for Talos Linux clusters.
 
 ## Libraries
 
-The sections below list etcd client libraries by language.
+The sections below list etcd client libraries by language. All of them support the etcd v3 API; libraries that only support the v2 API, which was removed in etcd v3.6, are not listed. Libraries are listed regardless of recent activity, so check a library's status before you depend on it.
 
 ### Go
 
-- [etcd/client/v3](https://github.com/etcd-io/etcd/tree/main/client/v3) - the officially maintained Go client for v3
-- [go-etcd](https://github.com/coreos/go-etcd) - the deprecated official client. May be useful for older (<2.0.0) versions of etcd.
+- [etcd/client/v3](https://github.com/etcd-io/etcd/tree/main/client/v3) - The officially maintained Go client for v3
 - [encWrapper](https://github.com/lumjjb/etcd/tree/enc_wrapper/clientwrap/encwrapper) - encWrapper is an encryption wrapper for the etcd client Keys API/KV.
 
 ### Java
 
-- [coreos/jetcd](https://github.com/etcd-io/jetcd) - Supports v3
-- [justinsb/jetcd](https://github.com/justinsb/jetcd)
-- [cdancy/etcd-rest](https://github.com/cdancy/etcd-rest) - Uses jclouds to provide a complete implementation of v2 API.
-- [IBM/etcd-java](https://github.com/IBM/etcd-java)
+- [etcd-io/jetcd](https://github.com/etcd-io/jetcd) - The officially maintained Java client for v3
+- [IBM etcd-java](https://central.sonatype.com/artifact/com.ibm.etcd/etcd-java) - Client for v3, published on Maven Central as `com.ibm.etcd:etcd-java`
+
+### Kotlin
+
+- [pambrose/etcd-recipes](https://github.com/pambrose/etcd-recipes) - A Kotlin/JVM client library for v3 with higher-level recipes
+- [davils-com/kvant](https://github.com/davils-com/kvant) - A Kotlin coroutine-based client for v3
 
 ### Scala
 
-- [maciej/etcd-client](https://github.com/maciej/etcd-client) - Supports v2. Akka HTTP-based fully async client
-- [eiipii/etcdhttpclient](https://bitbucket.org/eiipii/etcdhttpclient) - Supports v2. Async HTTP client based on Netty and Scala Futures.
 - [mingchuno/etcd4s](https://github.com/mingchuno/etcd4s) - Supports v3 using gRPC with optional Akka Stream support.
 
 ### Perl
 
 - [hexfusion/perl-net-etcd](https://github.com/hexfusion/perl-net-etcd) - Supports v3 grpc gateway HTTP API
-- [robn/p5-etcd](https://github.com/robn/p5-etcd) - Supports v2
 
 ### Python
 
+- [openstack/etcd3gw](https://github.com/openstack/etcd3gw) - Client for v3 using the grpc gateway HTTP API
+- [martyanov/aetcd](https://github.com/martyanov/aetcd) - asyncio client for v3
+- [lablup/etcd-client-py](https://github.com/lablup/etcd-client-py) - Client for v3, a Python binding to the Rust [etcd-client](https://github.com/etcdv3/etcd-client) crate
+- [XuanYang-cn/pyetcd](https://github.com/XuanYang-cn/pyetcd) - Client for v3, published on PyPI as `etcd-sdk-python`
 - [kragniz/python-etcd3](https://github.com/kragniz/python-etcd3) - Client for v3
-- [jplana/python-etcd](https://github.com/jplana/python-etcd) - Supports v2
-- [russellhaering/txetcd](https://github.com/russellhaering/txetcd) - a Twisted Python library
-- [cholcombe973/autodock](https://github.com/cholcombe973/autodock) - A docker deployment automation tool
-- [lisael/aioetcd](https://github.com/lisael/aioetcd) - (Python 3.4+) Asyncio coroutines client (Supports v2)
 - [txaio-etcd](https://github.com/crossbario/txaio-etcd) - Asynchronous etcd v3-only client library for Twisted (today) and asyncio (future)
-- [dims/etcd3-gateway](https://github.com/dims/etcd3-gateway) - etcd v3 API library using the HTTP grpc gateway
 - [aioetcd3](https://github.com/gaopeiliang/aioetcd3) - (Python 3.6+) etcd v3 API for asyncio
 - [Revolution1/etcd3-py](https://github.com/Revolution1/etcd3-py) - (python2.7 and python3.5+) Python client for etcd v3, using gRPC-JSON-Gateway
 
 ### Node
 
-- [mixer/etcd3](https://github.com/mixer/etcd3) - Supports v3
-- [stianeikeland/node-etcd](https://github.com/stianeikeland/node-etcd) - Supports v2 (w Coffeescript)
-- [lavagetto/nodejs-etcd](https://github.com/lavagetto/nodejs-etcd) - Supports v2
-- [deedubs/node-etcd-config](https://github.com/deedubs/node-etcd-config) - Supports v2
+- [microsoft/etcd3](https://github.com/microsoft/etcd3) - Supports v3
 
 ### Ruby
 
-- [iconara/etcd-rb](https://github.com/iconara/etcd-rb)
-- [jpfuentes2/etcd-ruby](https://github.com/jpfuentes2/etcd-ruby)
-- [ranjib/etcd-ruby](https://github.com/ranjib/etcd-ruby) - Supports v2
 - [davissp14/etcdv3-ruby](https://github.com/davissp14/etcdv3-ruby) - Supports v3
-
-### C
-
-- [apache/celix/etcdlib](https://github.com/apache/celix/tree/master/libs/etcdlib) - Supports v2
-- [jdarcy/etcd-api](https://github.com/jdarcy/etcd-api) - Supports v2
-- [shafreeck/cetcd](https://github.com/shafreeck/cetcd) - Supports v2
 
 ### C++
 
-- [edwardcapriolo/etcdcpp](https://github.com/edwardcapriolo/etcdcpp) - Supports v2
-- [suryanathan/etcdcpp](https://github.com/suryanathan/etcdcpp) - Supports v2 (with waits)
-- [nokia/etcd-cpp-api](https://github.com/nokia/etcd-cpp-api) - Supports v2
 - [etcd-cpp-apiv3/etcd-cpp-apiv3](https://github.com/etcd-cpp-apiv3/etcd-cpp-apiv3) - Supports v3
-
-### Clojure
-
-- [aterreno/etcd-clojure](https://github.com/aterreno/etcd-clojure)
-- [dwwoelfel/cetcd](https://github.com/dwwoelfel/cetcd) - Supports v2
-- [rthomas/clj-etcd](https://github.com/rthomas/clj-etcd) - Supports v2
 
 ### Erlang
 
-- [marshall-lee/etcd.erl](https://github.com/marshall-lee/etcd.erl) - Supports v2
 - [zhongwencool/eetcd](https://github.com/zhongwencool/eetcd) - Supports v3+ (GRPC only)
 
 ### Elixir
@@ -113,95 +96,69 @@ The sections below list etcd client libraries by language.
 
 ### .NET
 
-- [wangjia184/etcdnet](https://github.com/wangjia184/etcdnet) - Supports v2
-- [drusellers/etcetera](https://github.com/drusellers/etcetera)
 - [shubhamranjan/dotnet-etcd](https://github.com/shubhamranjan/dotnet-etcd) - Supports v3+ (GRPC only)
-- [SimplifyNet/Etcd.Microsoft.Extensions.Configuration](https://github.com/SimplifyNet/Etcd.Microsoft.Extensions.Configuration)
+- [SimplifyNet/Etcd.Microsoft.Extensions.Configuration](https://github.com/SimplifyNet/Etcd.Microsoft.Extensions.Configuration) - An etcd-backed configuration provider for `Microsoft.Extensions.Configuration`
+- [fs7744/etcdcsharp](https://github.com/fs7744/etcdcsharp) - Client for v3 generated from the etcd gRPC definitions
 
 ### PHP
 
-- [linkorb/etcd-php](https://github.com/linkorb/etcd-php)
-- [activecollab/etcd](https://github.com/activecollab/etcd)
+- [aternosorg/php-etcd](https://github.com/aternosorg/php-etcd) - Supports v3 (GRPC)
+- [hyperf/etcd](https://github.com/hyperf/etcd) - The etcd client component of the Hyperf framework, with v3 support
 - [ouqiang/etcd-php](https://github.com/ouqiang/etcd-php) - Client for v3 gRPC gateway
 
 ### Haskell
 
-- [wereHamster/etcd-hs](https://github.com/wereHamster/etcd-hs)
-
-### R
-
-- [ropensci/etseed](https://github.com/ropensci/etseed)
-
-### Nim
-
-- [etcd_client](https://github.com/FedericoCeratto/nim-etcd-client)
-
-### Tcl
-
-- [efrecon/etcd-tcl](https://github.com/efrecon/etcd-tcl) - Supports v2, except wait.
+- [grpc-etcd-client](https://github.com/lucasdicioccio/etcd-grpc) - gRPC client for v3
+- [grapesy-etcd](https://hackage.haskell.org/package/grapesy-etcd) - gRPC client for v3 built on grapesy
 
 ### Rust
 
-- [jimmycuadra/rust-etcd](https://github.com/jimmycuadra/rust-etcd) - Supports v2
-
-### Gradle
-
-- [gradle-etcd-rest-plugin](https://github.com/cdancy/gradle-etcd-rest-plugin) - Supports v2
+- [etcdv3/etcd-client](https://github.com/etcdv3/etcd-client) - Supports v3
 
 ### Lua
 
-- [api7/lua-resty-etcd](https://github.com/api7/lua-resty-etcd) - Supports v2 and v3 (grpc gateway HTTP API)
+- [api7/lua-resty-etcd](https://github.com/api7/lua-resty-etcd) - Supports v3 (grpc gateway HTTP API)
 
 ## Deployment tools
 
-### Chef integrations
+### Kubernetes operators and installers
 
-- [coderanger/etcd-chef](https://github.com/coderanger/etcd-chef)
+- [cozystack/etcd-operator](https://github.com/cozystack/etcd-operator) - A community-driven Kubernetes operator for etcd.
+- [Charmed etcd](https://github.com/canonical/charmed-etcd-operator) - A Juju charm that deploys and operates etcd on virtual machines.
+- [kubespray](https://github.com/kubernetes-sigs/kubespray) - Ansible playbooks for deploying Kubernetes, including its etcd cluster.
 
 ### Chef cookbooks
 
-- [spheromak/etcd-cookbook](https://github.com/spheromak/etcd-cookbook)
-
-### BOSH releases
-
-- [cloudfoundry-community/etcd-boshrelease](https://github.com/cloudfoundry-community/etcd-boshrelease)
-- [cloudfoundry/cf-release](https://github.com/cloudfoundry/cf-release/tree/master/jobs/etcd)
+- [sous-chefs/etcd](https://github.com/sous-chefs/etcd)
 
 ## Projects using etcd
 
 - [etcd Raft users](https://github.com/etcd-io/raft/blob/main/README.md#notable-users) - projects using etcd's raft library implementation.
 - [Apache APISIX](https://github.com/apache/apisix) - An API gateway that uses etcd as its configuration store.
-- [apache/celix](https://github.com/apache/celix) - an implementation of the OSGi specification adapted to C and C++
-- [binocarlos/yoda](https://github.com/binocarlos/yoda) - etcd + ZeroMQ
-- [blox/blox](https://github.com/blox/blox) - a collection of open source projects for container management and orchestration with AWS ECS
-- [calavera/active-proxy](https://github.com/calavera/active-proxy) - HTTP Proxy configured with etcd
-- [chain/chain](https://github.com/chain/chain) - software designed to operate and connect to highly scalable permissioned blockchain networks
-- [derekchiang/etcdplus](https://github.com/derekchiang/etcdplus) - A set of distributed synchronization primitives built upon etcd
-- [go-discover](https://github.com/flynn/go-discover) - service discovery in Go
-- [gleicon/goreman](https://github.com/gleicon/goreman/tree/etcd) - Branch of the Go Foreman clone with etcd support
-- [garethr/hiera-etcd](https://github.com/garethr/hiera-etcd) - Puppet hiera backend using etcd
-- [mattn/etcd-vim](https://github.com/mattn/etcd-vim) - SET and GET keys from inside vim
-- [mattn/etcdenv](https://github.com/mattn/etcdenv) - "env" shebang with etcd integration
-- [kelseyhightower/confd](https://github.com/kelseyhightower/confd) - Manage local app config files using templates and data from etcd
-- [configdb](https://git.autistici.org/ai/configdb/tree/master) - A REST relational abstraction on top of arbitrary database backends, aimed at storing configs and inventories.
 - [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) - Container cluster manager introduced by Google.
-- [mailgun/vulcand](https://github.com/mailgun/vulcand) - HTTP proxy that uses etcd as a configuration backend.
-- [duedil-ltd/discodns](https://github.com/duedil-ltd/discodns) - Simple DNS nameserver using etcd as a database for names and records.
-- [skynetservices/skydns](https://github.com/skynetservices/skydns) - RFC compliant DNS server
-- [xordataexchange/crypt](https://github.com/xordataexchange/crypt) - Securely store values in etcd using GPG encryption
 - [spf13/viper](https://github.com/spf13/viper) - Go configuration library, reads values from ENV, pflags, files, and etcd with optional encryption
 - [lytics/metafora](https://github.com/lytics/metafora) - Go distributed task library
-- [ryandoyle/nss-etcd](https://github.com/ryandoyle/nss-etcd) - A GNU libc NSS module for resolving names from etcd.
-- [Gru](https://github.com/dnaeon/gru) - Orchestration made easy with Go
-- [Vitess](http://vitess.io/) - Vitess is a database clustering system for horizontal scaling of MySQL.
-- [lclarkmichalek/etcdhcp](https://github.com/lclarkmichalek/etcdhcp) - DHCP server that uses etcd for persistence and coordination.
-- [openstack/networking-vpp](https://github.com/openstack/networking-vpp) - A networking driver that programs the [FD.io VPP dataplane](https://wiki.fd.io/view/VPP) to provide [OpenStack](https://www.openstack.org/) cloud virtual networking
+- [Vitess](https://vitess.io/) - Vitess is a database clustering system for horizontal scaling of MySQL.
 - [OpenStack](https://github.com/openstack/governance/blob/master/reference/base-services.rst) - OpenStack services can rely on etcd as a base service.
 - [CoreDNS](https://github.com/coredns/coredns/tree/master/plugin/etcd) - CoreDNS is a DNS server that chains plugins, part of CNCF and Kubernetes
 - [Uber M3](https://github.com/m3db/m3) - M3: Uber’s Open Source, Large-scale Metrics Platform for Prometheus
-- [Rook](https://github.com/rook/rook) - Storage Orchestration for Kubernetes
-- [Patroni](https://github.com/zalando/patroni) - A template for PostgreSQL High Availability with ZooKeeper, etcd, or Consul
+- [Patroni](https://github.com/patroni/patroni) - A template for PostgreSQL High Availability with ZooKeeper, etcd, or Consul
 - [Trillian](https://github.com/google/trillian) - Trillian implements a Merkle tree whose contents are served from a data storage layer, to allow scalability to extremely large trees.
 - [purpleidea/mgmt](https://github.com/purpleidea/mgmt) - Next generation distributed, event-driven, parallel config management!
-- [Portworx/kvdb](https://docs.portworx.com/concepts/internal-kvdb/) - The internal kvdb for storing Portworx cluster configuration.
+- [Portworx/kvdb](https://docs.portworx.com/portworx-enterprise/concepts/kvdb-for-portworx/internal-kvdb) - The internal kvdb for storing Portworx cluster configuration.
 - [Apache Pulsar](https://pulsar.apache.org/) - Apache Pulsar is an open-source, distributed messaging and streaming platform built for the cloud.
+- [Cilium](https://github.com/cilium/cilium) - eBPF-based networking, security, and observability for Kubernetes; can use etcd as its key-value store.
+- [Calico](https://github.com/projectcalico/calico) - Networking and network security for Kubernetes; supports etcd as a datastore.
+- [Milvus](https://github.com/milvus-io/milvus) - A vector database that stores metadata and performs service discovery with etcd.
+- [TiDB PD](https://github.com/tikv/pd) - The placement driver for TiDB and TiKV, which embeds etcd.
+- [Traefik](https://github.com/traefik/traefik) - A cloud native application proxy that can read its configuration from etcd.
+- [JuiceFS](https://github.com/juicedata/juicefs) - A distributed POSIX file system that supports etcd as a metadata engine.
+- [SeaweedFS](https://github.com/seaweedfs/seaweedfs) - A distributed storage system that supports etcd as a filer metadata store.
+- [Grafana Mimir](https://github.com/grafana/mimir) - A scalable long-term metrics store for Prometheus that supports etcd as a hash ring key-value store.
+- [Cortex](https://github.com/cortexproject/cortex) - A horizontally scalable Prometheus-compatible metrics store that supports etcd as a hash ring key-value store.
+- [Karmada](https://github.com/karmada-io/karmada) - A multi-cluster Kubernetes management system whose control plane stores state in etcd.
+- [Kamaji](https://github.com/clastix/kamaji) - Hosted Kubernetes control planes that can use etcd as the tenant datastore.
+- [go-zero](https://github.com/zeromicro/go-zero) - A Go microservices framework that uses etcd for service discovery.
+- [Apache Dubbo-go](https://github.com/apache/dubbo-go) - The Go implementation of Apache Dubbo, with etcd as a service registry option.
+- [Flannel](https://github.com/flannel-io/flannel) - A network fabric for containers that can store its configuration in etcd.
+- [Apache ShardingSphere](https://github.com/apache/shardingsphere) - A distributed database ecosystem that supports etcd as a cluster-mode repository.
