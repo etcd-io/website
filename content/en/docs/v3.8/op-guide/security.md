@@ -64,7 +64,7 @@ The following table summarizes the recommended usages for common certificate rol
 
 | Certificate role | keyUsage | extendedKeyUsage |
 | ---------------- | -------- | ---------------- |
-| Server (client-to-server) | digitalSignature, keyEncipherment | serverAuth |
+| Server (client-to-server) | digitalSignature, keyEncipherment | serverAuth, plus clientAuth when the gateway uses this certificate for mutual TLS |
 | Client | digitalSignature, keyEncipherment | clientAuth |
 | Peer (server-to-server) | digitalSignature, keyEncipherment | serverAuth, clientAuth |
 
@@ -75,6 +75,61 @@ Notes:
   `serverAuth` and `clientAuth`.
 - Client certificates used with `--client-cert-auth` should include
   `clientAuth`.
+- With the HTTP/JSON gateway and client certificate authentication enabled,
+  the gateway presents the server certificate when it connects to the local
+  gRPC endpoint. Give the server certificate both `serverAuth` and `clientAuth`
+  for this configuration, or supply a separate client certificate and key with
+  `--client-cert-file` and `--client-key-file`.
+
+### ML-DSA certificates for mutual TLS
+
+etcd v3.8 development builds compiled with Go 1.27 or later support
+operator-provided ML-DSA-44, ML-DSA-65, and ML-DSA-87 certificates.
+As of v3.7.4, this support has yet to ship in a stable etcd release.
+Before rotating certificates, verify that all members and clients can negotiate
+TLS 1.3 and support the chosen ML-DSA signature scheme. Go clients, including
+`etcdctl`, need Go 1.27 or later. Use `etcd --version` and
+`go version -m /path/to/etcdctl` to check the toolchains used for your binaries.
+[Go 1.27 release notes](https://go.dev/doc/go1.27#crypto_mldsa)
+
+Issue server, peer, and client certificates from your ML-DSA CA. Give the leaf
+certificates the `digitalSignature` key usage and the extended key usages for
+their roles in the table above. Include each member's advertised hostnames or
+IP addresses in its server and peer certificate subject alternative names.
+Use PEM-encoded certificates. Go 1.27 requires each ML-DSA private key in
+unencrypted, seed-only PKCS #8 PEM format. If your key contains both the seed
+and the expanded key, you can export the seed-only form with OpenSSL 4.0.
+For example, on each member run the following for the server key and repeat
+for the peer key. Do the same for the client key on the client host.
+
+```sh
+openssl pkey -in server-original.key -provparam ml-dsa.output_formats=seed-only -out server.key
+```
+
+For example, to bootstrap two members, run the following on each host. Set
+`name` to `infra1` or `infra2` as appropriate. The example assumes those names
+resolve on both hosts and each member has its own server and peer key pairs.
+Give each server certificate both `serverAuth` and `clientAuth` because the
+HTTP/JSON gateway uses it to authenticate to the local gRPC endpoint.
+
+```sh
+name=infra1
+etcd --name="${name}" --data-dir="${name}.etcd" \
+  --listen-client-urls="https://${name}:2379" --advertise-client-urls="https://${name}:2379" \
+  --listen-peer-urls="https://${name}:2380" --initial-advertise-peer-urls="https://${name}:2380" \
+  --initial-cluster="infra1=https://infra1:2380,infra2=https://infra2:2380" \
+  --tls-min-version=TLS1.3 \
+  --cert-file=server.crt --key-file=server.key --client-cert-auth --trusted-ca-file=ca.crt \
+  --peer-cert-file=peer.crt --peer-key-file=peer.key --peer-client-cert-auth --peer-trusted-ca-file=ca.crt
+```
+
+From a client with its own certificate and key, write through one member and
+read through the other.
+
+```sh
+etcdctl --endpoints=https://infra1:2379 --cacert=ca.crt --cert=client.crt --key=client.key put greeting hello
+etcdctl --endpoints=https://infra2:2379 --cacert=ca.crt --cert=client.crt --key=client.key get greeting
+```
 
 ## Example 1: Client-to-server transport security with HTTPS
 
