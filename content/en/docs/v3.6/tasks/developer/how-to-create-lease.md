@@ -32,26 +32,43 @@ For more information on leases, see
 
 ## Grant a lease
 
-![07_etcdctl_lease_2016050501](https://storage.googleapis.com/etcd/demo/07_etcdctl_lease_2016050501.gif)
-
 Grant a lease with a TTL of 300 seconds:
 
 ```shell
 etcdctl --endpoints=$ENDPOINTS lease grant 300
-# lease 2be7547fbc6a5afa granted with TTL(300s)
 ```
 
-Attach a key to the lease, so that the key is deleted when the lease expires:
+```text
+lease 694da254a0390f03 granted with TTL(300s)
+```
+
+Attach a key to the lease, so that the key is deleted when the lease expires. Use the lease ID from the previous output:
 
 ```shell
-etcdctl --endpoints=$ENDPOINTS put sample value --lease=2be7547fbc6a5afa
+etcdctl --endpoints=$ENDPOINTS put sample value --lease=694da254a0390f03
+```
+
+```text
+OK
+```
+
+```shell
 etcdctl --endpoints=$ENDPOINTS get sample
 ```
 
-Keep the lease alive by refreshing it before it expires:
+```text
+sample
+value
+```
+
+Keep the lease alive by refreshing it before it expires. The command keeps running and refreshes the lease until you stop it with Ctrl-C:
 
 ```shell
-etcdctl --endpoints=$ENDPOINTS lease keep-alive 2be7547fbc6a5afa
+etcdctl --endpoints=$ENDPOINTS lease keep-alive 694da254a0390f03
+```
+
+```text
+lease 694da254a0390f03 keepalived with TTL(300)
 ```
 
 ## Revoke a lease
@@ -59,12 +76,15 @@ etcdctl --endpoints=$ENDPOINTS lease keep-alive 2be7547fbc6a5afa
 Revoke the lease immediately. This also deletes every key attached to it:
 
 ```shell
-etcdctl --endpoints=$ENDPOINTS lease revoke 2be7547fbc6a5afa
+etcdctl --endpoints=$ENDPOINTS lease revoke 694da254a0390f03
 ```
 
-After the lease is revoked, or after its TTL expires, the attached key is gone:
+```text
+lease 694da254a0390f03 revoked
+```
+
+After the lease is revoked, or after its TTL expires, the attached key is gone. The command returns nothing:
 
 ```shell
 etcdctl --endpoints=$ENDPOINTS get sample
-# (empty response)
 ```
