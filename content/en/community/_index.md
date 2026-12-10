@@ -8,22 +8,22 @@ main_channels:
     desc: >
       Join the [etcd-dev][] forum to ask questions and get the latest etcd news.
   - title: >
-      [<i class="fab fa-twitter"></i>Twitter][@etcdio]
+      [<i class="fab fa-slack"></i>Slack][Slack]
     desc: >
-      Follow us at [@etcdio][] for real-time announcements, blogs posts, and more.
+      Join us on Kubernetes [Slack][], channel #sig-etcd, for development discussions.
   - title: >
       [<i class="fab fa-github"></i>Github Discussions][GD]
     desc: >
       Ask and find answers to your etcd questions.
 community_resources:
   - title: >
-      [<i class="fab"></i>Zoom Meeting][online]
+      [<i class="fab"></i>Zoom Meeting][zoom]
     desc: >
-      Join contributors and maintainers [online][], every two weeks.
+      Join contributors and maintainers [online][zoom], every two weeks.
   - title: >
       [<i class="fas fa-file-alt"></i>Meeting docs][community-meeting-doc]
     desc: >
-      For meeting details, consult the [etcd community meeting][community-meeting-doc] and [robustness tests meeting][robustness-tests-meeting-doc] documents.
+      For meeting details, consult the [etcd community meeting][community-meeting-doc] and [robustness tests meeting][Robustness Meeting Notes] notes.
   - title: >
       [<i class="fab fa-youtube"></i>YouTube][etcd-youtube]
     desc: >
@@ -60,8 +60,7 @@ questions:
 
 {{% cards "main_channels" %}}
 
-You can also chat with other etcd users and contributors in the #sig-etcd slack
-channel on [Kubernetes Slack][].
+You can also keep up to date with etcd releases and major changes on the [etcd blog][].
 
 ## Meeting schedule
 
@@ -69,14 +68,14 @@ Subscribe to the SIG-etcd calendar for a schedule of all our meetings.  Calendar
 
 Most meetings have shared agendas and notes as part of the [SIG-etcd meetings doc][community-meeting-doc].  To access the notes doc, you first need to subscribe to [etcd-dev][].  **Zoom passcodes are on the meeting doc**.
 
-Please refer to [the Kubernetes community][] SIG etcd summary for additional information on etcd community meeting schedules.
+Please refer to [the Kubernetes community][]'s SIG etcd summary for additional information on etcd community meeting schedules.
 
 ### Community meeting
 
 * *Purpose*: general development discussion for etcd
 * *Schedule*: every other week, Thursday, 11 AM [Pacific Time][]
 * *Notes*: [Community Meeting Notes][]
-* *Zoom*: [SIG-etcd Zoom][online]
+* *Zoom*: [SIG-etcd Zoom][zoom]
 
 If you're new to etcd, this meeting is probably the place to start!  It's also where you should bring proposals of new features or major project changes, or follow-ups on PR reviews.
 
@@ -85,7 +84,7 @@ If you're new to etcd, this meeting is probably the place to start!  It's also w
 * *Purpose*: clear issue and PR backlog
 * *Schedule*: every other week, Thursday, 11 AM [Pacific Time][]
 * *Notes*: [Triage Meeting Notes][]
-* *Zoom*: [SIG-etcd Zoom][online]
+* *Zoom*: [SIG-etcd Zoom][zoom]
 
 Issue triage meetings alternate weeks with the Community Meeting.  They are aimed at getting
 through our backlog of PRs and Issues. Triage meetings are open to any contributor; you
@@ -97,7 +96,7 @@ started contributing.
 * *Purpose*: working meeting for robustness testing
 * *Schedule*: every other week, Wednesday, 11 AM [Pacific Time][]
 * *Notes*: [Robustness Meeting Notes][]
-* *Zoom*: [SIG-etcd Zoom][online]
+* *Zoom*: [SIG-etcd Zoom][zoom]
 
 Join us biweekly for a collaborative exploration of etcd's correctness under pressure. Our goals are
 to demystify distributed system testing by sharing knowledge and fostering a robust
@@ -110,14 +109,14 @@ propose items for the meetings.
 * *Purpose*: Work on documentation, clear docs PRs, blog
 * *Schedule*: every other week, Tuesday, 5:00 PM [Pacific Time][]
 * *Notes*: [Documentation Meeting Notes][]
-* *Zoom*: [SIG-etcd Zoom][online]
+* *Zoom*: [SIG-etcd Zoom][zoom]
 
 Want to help improve and expand etcd's documentation?  Have a feature that needs to be added to the docs?  Or maybe you want to write or edit a blog post.  We could use you.  This is also a good first meeting for you if you're in Australia, NZ, China, or Japan time zones.
 
 ### Operator working group
 
 * *Purpose*: develop the new etcd operator
-* *Schedule*: every other week, Tuesday, 11 AM [Pacific Time][]
+* *Schedule*: every other week, alternating between Tuesday, 11 AM [Pacific Time][] and Wednesday 1500 UTC (7am PST)
 * *Notes*: [WG-etcd-operator notes][operator-wg-doc]
 * *Zoom*: [WG-etcd-operator Zoom][operator-zoom]
 
@@ -150,9 +149,13 @@ For etcd contribution guidelines, see [How to contribute][].
 [Triage Meeting Notes]: https://docs.google.com/document/d/16XEGyPBisZvmmoIHSZzv__LoyOeluC5a4x353CX0SIM/edit?tab=t.xjc2zly8zbof#heading=h.eu3cetgrd3ii
 [Documentation Meeting Notes]: https://docs.google.com/document/d/16XEGyPBisZvmmoIHSZzv__LoyOeluC5a4x353CX0SIM/edit?tab=t.gksuxl4c139h
 [Robustness Meeting Notes]: https://docs.google.com/document/d/16XEGyPBisZvmmoIHSZzv__LoyOeluC5a4x353CX0SIM/edit?tab=t.v6ew634mcun0#heading=h.eu3cetgrd3ii
-[online]: https://zoom.us/j/92863020769
+[zoom]: https://zoom.us/j/95277063811
 [Pacific Time]: https://www.timeanddate.com/time/zones/pt
-[Kubernetes Slack]: https://slack.k8s.io
+[Slack]: https://slack.k8s.io
 [operator-wg-doc]: https://docs.google.com/document/d/1ey4zTTRvtCVJJP2vjF95VjG-sAKlNTcqB2HdmC18Lfc/edit?usp=sharing
 [operator-zoom]: https://zoom.us/j/93758419981
 [etcd operator working group]: https://github.com/kubernetes/community/tree/master/wg-etcd-operator
+[GD]: https://github.com/etcd-io/etcd/discussions
+[etcd blog]: https://etcd.io/blog/
+[the Kubernetes community]: https://github.com/kubernetes/community/tree/main/sig-etcd
+[etcd-youtube]: https://www.youtube.com/@etcdio
