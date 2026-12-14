@@ -25,8 +25,6 @@ Additional security fixes this release:
 - Update the OpenTelemetry Go API and SDK from `v1.45.0` to `v1.47.0` to address [CVE-2026-128085](https://pkg.go.dev/vuln/GO-2026-6974) and [CVE-2026-128086](https://pkg.go.dev/vuln/GO-2026-6975).
 - Update `golang.org/x/net` to `v0.64.0` to address [CVE-2026-78661](https://pkg.go.dev/vuln/GO-2026-6860), [CVE-2026-97045](https://pkg.go.dev/vuln/GO-2026-6866), [CVE-2026-97044](https://pkg.go.dev/vuln/GO-2026-7051), [CVE-2026-97047](https://pkg.go.dev/vuln/GO-2026-7052).
 
-This etcd release also updates bbolt to [v1.5.1](https://github.com/etcd-io/bbolt/releases/tag/v1.5.1) in v3.7.5, [v1.4.4](https://github.com/etcd-io/bbolt/releases/tag/v1.4.4) in v3.6.18, and [v1.3.13](https://github.com/etcd-io/bbolt/releases/tag/v1.3.13) in v3.5.37 to address data corruption issues, and other errors.
-
 ## Bug Fixes
 
 This release fixes the following in all supported versions:
@@ -34,6 +32,8 @@ This release fixes the following in all supported versions:
 - [RBAC authorization range bypass](https://github.com/etcd-io/etcd/pull/23013)
 - [Short-TTL leases revoked early](https://github.com/etcd-io/etcd/issues/22847)
 - [Missing rafthttp stream read/write deadlines](https://github.com/etcd-io/etcd/issues/22638)
+
+This etcd release also updates bbolt to [v1.5.1](https://github.com/etcd-io/bbolt/releases/tag/v1.5.1) in v3.7.5, [v1.4.4](https://github.com/etcd-io/bbolt/releases/tag/v1.4.4) in v3.6.18, and [v1.3.13](https://github.com/etcd-io/bbolt/releases/tag/v1.3.13) in v3.5.37 to address data corruption issues, and other errors.
 
 For the full list of changes, see the changelogs:
 
