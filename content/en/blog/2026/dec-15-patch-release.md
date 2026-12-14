@@ -37,6 +37,6 @@ This etcd release also updates bbolt to [v1.5.1](https://github.com/etcd-io/bbol
 
 For the full list of changes, see the changelogs:
 
-- [v3.7.5](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.7.md#v375-tbc)
-- [v3.6.18](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.6.md#v3618-tbc)
-- [v3.5.37](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.5.md#v3537-tbc)
+- [v3.7.5](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.7.md)
+- [v3.6.18](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.6.md)
+- [v3.5.37](https://github.com/etcd-io/etcd/blob/main/CHANGELOG/CHANGELOG-3.5.md)
