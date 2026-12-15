@@ -35,14 +35,16 @@ This release fixes the following in all supported versions:
 
 ## bbolt patch releases
 
-This etcd release also updates bbolt to [v1.5.1](https://github.com/etcd-io/bbolt/releases/tag/v1.5.1) in v3.7.5, [v1.4.4](https://github.com/etcd-io/bbolt/releases/tag/v1.4.4) in v3.6.18, and [v1.3.13](https://github.com/etcd-io/bbolt/releases/tag/v1.3.13) in v3.5.37. These bbolt updates address the following issues:
+This etcd release also updates bbolt to [v1.5.1](https://github.com/etcd-io/bbolt/releases/tag/v1.5.1) in v3.7.5, [v1.4.4](https://github.com/etcd-io/bbolt/releases/tag/v1.4.4) in v3.6.18, and [v1.3.13](https://github.com/etcd-io/bbolt/releases/tag/v1.3.13) in v3.5.37. All three bbolt releases include these two fixes:
 
-- Support for [Sparc64](https://github.com/etcd-io/bbolt/pull/1292)
-- Support for Android [backported to v1.3](https://github.com/etcd-io/bbolt/pull/1161)
-- Prevent [freelist overflow page corruption](https://github.com/etcd-io/bbolt/pull/1372)
-- Ensure that [child buckets are deleted](https://github.com/etcd-io/bbolt/pull/1305), and keep [Bucket.Stats from panicking](https://github.com/etcd-io/bbolt/pull/1171)
-- Reject requests for [out of range page item indexes](https://github.com/etcd-io/bbolt/pull/1315)
-- Even faster [FastCheck](https://github.com/etcd-io/bbolt/pull/1180)
+- Fix [persisting incorrect free page IDs when deleting a bucket with multiple nested buckets](https://github.com/etcd-io/bbolt/pull/1305)
+- Fix [Check overflow pages for reachable-freed corruption in `Tx.Check`](https://github.com/etcd-io/bbolt/pull/1372)
+
+Each release also has its own list of fixes. See the bbolt changelogs:
+
+- [v1.5.1](https://github.com/etcd-io/bbolt/blob/main/CHANGELOG/CHANGELOG-1.5.md#v1512026-12-07)
+- [v1.4.4](https://github.com/etcd-io/bbolt/blob/main/CHANGELOG/CHANGELOG-1.4.md#v1442026-12-07)
+- [v1.3.13](https://github.com/etcd-io/bbolt/blob/main/CHANGELOG/CHANGELOG-1.3.md#v13132026-12-07)
 
 We are grateful to bbolt's contributors for ensuring that etcd storage is fast and trustworthy.
 
