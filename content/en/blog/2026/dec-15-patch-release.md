@@ -2,7 +2,7 @@
 title: "etcd Patch Releases: v3.7.5, v3.6.18, v3.5.37"
 author: "SIG-Etcd Leads"
 date: 2026-12-15
-draft: true
+draft: false
 ---
 
 SIG-etcd has published patch releases for all three supported versions of etcd v3.7.5, v3.6.18 and v3.5.37. These updates include improvements to role-based access control, leases, connection deadlines, fixes for multiple public security vulnerabilities, and bbolt data corruption issues. Users should update etcd as soon as practical.
