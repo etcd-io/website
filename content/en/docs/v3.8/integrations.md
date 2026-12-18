@@ -36,6 +36,7 @@ The following tools are maintained by the etcd and Kubernetes projects.
 - [koff](https://github.com/gmeghnag/koff) - Inspect Kubernetes manifests and etcd snapshots offline.
 - [talos-backup](https://github.com/siderolabs/talos-backup) - An etcd snapshotter for Talos Linux clusters.
 - [DBine](https://dbine.com/en/engines/etcd) - A free, open source desktop database manager with etcd v3 support: browse and edit keys, and see the cluster's members and status.
+- [etcd-terminal](https://github.com/SimplifyNet/etcd-terminal) - A TUI based modern etcd v3+ console client.
 
 ## Libraries
 
