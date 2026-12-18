@@ -30,6 +30,7 @@ Note that third-party libraries and tools (not hosted on [etcd-io main repositor
 - [etcdhelper](https://github.com/tsonglew/intellij-etcdhelper) - An intellij platform plugin for etcd.
 - [etcd-workbench](https://github.com/tzfun/etcd-workbench) - A free and powerful ui client for etcd v3. Provides desktop application and web packages.
 - [DBine](https://dbine.com/en/engines/etcd) - A free, open source desktop database manager with etcd v3 support: browse and edit keys, and see the cluster's members and status.
+- [etcd-terminal](https://github.com/SimplifyNet/etcd-terminal) - A TUI based modern etcd v3+ console client.
 
 ## Libraries
 
