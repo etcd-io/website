@@ -45,6 +45,7 @@ The sections below list etcd client libraries by language. All of them support t
 
 - [etcd/client/v3](https://github.com/etcd-io/etcd/tree/main/client/v3) - The officially maintained Go client for v3
 - [encWrapper](https://github.com/lumjjb/etcd/tree/enc_wrapper/clientwrap/encwrapper) - encWrapper is an encryption wrapper for the etcd client Keys API/KV.
+- [etcd-paymos-webhooks](https://github.com/Paymos-labs/etcd-paymos-webhooks) - Go etcd v3 lease-based webhook event deduplication and watch-backed secret rotation store for [Paymos](https://paymos.io/docs/webhooks/verify) webhooks.
 
 ### Java
 
